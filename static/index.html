@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>HealthIA</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 700px;
+      margin: auto;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    img {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>HealthIA</h2>
+
+  <input id="sintomas" style="width:100%" placeholder="febre, dor de cabeça, náusea">
+  <br><br>
+  <button onclick="analisar()">Analisar sintomas</button>
+
+  <div id="resultado"></div>
+</div>
+
+<br><br>
+
+<div class="box">
+
+<h2>Resultado da Consulta</h2>
+
+<p><strong>Diagnóstico:</strong> <span id="diag"></span></p>
+<p><strong>Probabilidade:</strong> <span id="prob"></span>%</p>
+
+<img id="grafico-consulta" style="max-width:600px;display:none;">
+
+</div>
+
+<script>
+async function analisar() {
+  const sintomas = document.getElementById("sintomas").value;
+
+  const response = await fetch(`/sintomas/diagnostico?sintomas=${encodeURIComponent(sintomas)}`);
+  const data = await response.json();
+
+  if (data.mensagem) {
+    document.getElementById("resultado").innerHTML =
+      `<p style="color:red">${data.mensagem}</p>`;
+    return;
+  }
+
+  // ===== RELATÓRIO DETALHADO =====
+  let html = `<h3>Resultados</h3>`;
+  html += `<p><b>Nível de confiança:</b> ${data.nivel_confianca}</p>`;
+
+  html += `<table>
+    <tr><th>Doença</th><th>Probabilidade</th></tr>`;
+  data.top_3_diagnosticos.forEach(x => {
+    html += `<tr>
+      <td>${x.doenca}</td>
+      <td>${(x.probabilidade * 100).toFixed(1)}%</td>
+    </tr>`;
+  });
+  html += `</table>`;
+
+  html += `<p><b>Palavras relevantes:</b> ${data.palavras_relevantes.join(", ")}</p>`;
+  html += `<p style="color:gray;font-size:12px">
+    Esta ferramenta apresenta associações estatísticas entre sintomas e doenças.
+    A interpretação clínica deve ser feita por profissional de saúde.
+  </p>`;
+
+  document.getElementById("resultado").innerHTML = html;
+
+  // ===== RESULTADO RESUMIDO =====
+const principal = data.top_3_diagnosticos[0];
+
+  document.getElementById("diag").innerText = principal.doenca;
+  document.getElementById("prob").innerText =
+    (principal.probabilidade * 100).toFixed(1);
+
+
+  // ===== GRÁFICO DA CONSULTA =====
+  const img = document.getElementById("grafico-consulta");
+  img.src = data.grafico + "?t=" + Date.now();
+  img.style.display = "block";
+}
+</script>
+
+</body>
+</html>

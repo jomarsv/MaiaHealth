@@ -1,0 +1,27 @@
+                         precision    recall  f1-score   support
+
+      anemia_falciforme       1.00      1.00      1.00        28
+     artrite_reumatoide       1.00      1.00      1.00        30
+         diabetes_tipo1       0.63      0.92      0.75        13
+        diabetes_tipo_1       0.88      0.47      0.61        15
+       doenca_alzheimer       1.00      1.00      1.00        28
+           doenca_crohn       0.96      1.00      0.98        27
+            doenca_lyme       1.00      1.00      1.00        29
+       doenca_parkinson       0.96      0.96      0.96        28
+          doenca_wilson       0.96      1.00      0.98        25
+      esclerose_lateral       1.00      0.92      0.96        26
+     esclerose_multipla       0.93      0.93      0.93        28
+         febre_maculosa       1.00      1.00      1.00        31
+           fibromialgia       0.81      0.97      0.88        31
+       hipertireoidismo       1.00      1.00      1.00        31
+        hipotireoidismo       1.00      0.97      0.98        32
+                  lupus       1.00      1.00      1.00        32
+       miastenia_gravis       0.94      0.94      0.94        33
+               porfiria       1.00      1.00      1.00        32
+             sarcoidose       1.00      1.00      1.00        34
+sindrome_fadiga_cronica       0.90      0.79      0.84        33
+       sindrome_sjogren       1.00      1.00      1.00        31
+
+               accuracy                           0.96       597
+              macro avg       0.95      0.95      0.94       597
+           weighted avg       0.96      0.96      0.96       597

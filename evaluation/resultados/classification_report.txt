@@ -1,0 +1,32 @@
+=== MÉTRICAS DO MODELO HEALTHIA ===
+
+Accuracy Top-1: 0.947
+Accuracy Top-3: 0.980
+
+                         precision    recall  f1-score   support
+
+      anemia_falciforme      1.000     1.000     1.000         7
+     artrite_reumatoide      1.000     1.000     1.000         8
+         diabetes_tipo1      0.750     1.000     0.857         3
+        diabetes_tipo_1      1.000     0.750     0.857         4
+       doenca_alzheimer      1.000     1.000     1.000         7
+           doenca_crohn      1.000     1.000     1.000         7
+            doenca_lyme      1.000     1.000     1.000         7
+       doenca_parkinson      0.857     0.857     0.857         7
+          doenca_wilson      0.857     1.000     0.923         6
+      esclerose_lateral      1.000     0.833     0.909         6
+     esclerose_multipla      0.833     0.714     0.769         7
+         febre_maculosa      1.000     1.000     1.000         8
+           fibromialgia      0.889     1.000     0.941         8
+       hipertireoidismo      1.000     1.000     1.000         8
+        hipotireoidismo      1.000     0.875     0.933         8
+                  lupus      1.000     1.000     1.000         8
+       miastenia_gravis      0.875     0.875     0.875         8
+               porfiria      1.000     1.000     1.000         8
+             sarcoidose      1.000     1.000     1.000         9
+sindrome_fadiga_cronica      0.778     0.875     0.824         8
+       sindrome_sjogren      1.000     1.000     1.000         8
+
+               accuracy                          0.947       150
+              macro avg      0.945     0.942     0.940       150
+           weighted avg      0.950     0.947     0.946       150

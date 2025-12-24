@@ -1,0 +1,14 @@
+# Ambiente virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Modelos e dados grandes (opcional)
+model/*.pkl
+
+# IDE
+.vscode/
+.idea/
